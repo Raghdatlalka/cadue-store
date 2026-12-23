@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+build/
+coverage/
+*.zip
+resetAdminPassword.js
+.vscode/
+App_backup.js
+App_before_admin_backup.js
+App-backup.css
