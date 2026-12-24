@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Chat from "./Chat";
 import CategoryCatalog from "./components/CategoryCatalog";
