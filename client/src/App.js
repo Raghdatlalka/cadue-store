@@ -173,7 +173,7 @@ headers: {
         quantity: item.quantity,
       })),
 
-      total: cartTotal >= 250 ? cartTotal : cartTotal + 25,
+      total: cartTotal >= 550 ? cartTotal : cartTotal + 25,
 
       delivery: {
         name: currentUser.name,
@@ -1057,7 +1057,7 @@ return (
                   </span>
 
                   <span>
-                    {cartTotal >= 250
+                    {cartTotal >= 550
                       ? "Free"
                       : "₪25"}
                   </span>
@@ -1073,7 +1073,7 @@ return (
 
                   <strong>
                     ₪
-                    {cartTotal >= 250
+                    {cartTotal >= 550
                       ? cartTotal
                       : cartTotal + 25}
                   </strong>
@@ -1081,11 +1081,10 @@ return (
                 </div>
 
 
-                {cartTotal < 250 && (
-
+                {cartTotal < 550 && (
                   <p className="free-delivery-note">
                     Add ₪
-                    {250 - cartTotal} more
+                    {550 - cartTotal} more
                     for free delivery.
                   </p>
 
@@ -1169,7 +1168,7 @@ return (
 />
 
       <div className="checkout-total">
-        Total: ₪{cartTotal >= 250 ? cartTotal : cartTotal + 25}
+        Total: ₪{cartTotal >= 550 ? cartTotal : cartTotal + 25}
       </div>
 
       <button onClick={handleCheckout}>

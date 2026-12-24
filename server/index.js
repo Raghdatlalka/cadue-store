@@ -298,9 +298,8 @@ app.post(
         subtotal += price * quantity;
       }
 
-      const deliveryFee = 25;
+      const deliveryFee = subtotal >= 550 ? 0 : 25;
       const total = subtotal + deliveryFee;
-
       const newOrder = new Order({
         userId: req.user._id,
         items: verifiedItems,
