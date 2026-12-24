@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import "./AdminDashboard.css";
-const API = "http://localhost:5000";
+const API = "https://cadue-store.onrender.com";
 const STATUSES = [
   "Pending",
   "Processing",

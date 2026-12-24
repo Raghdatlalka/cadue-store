@@ -9,7 +9,7 @@ export default function Chat() {
 
   const user = JSON.parse(localStorage.getItem("user") || "null");
   const token = localStorage.getItem("token");
-  const API = "http://localhost:5000/api/chat";
+  const API = "https://cadue-store.onrender.com/api/chat";
 
   useEffect(() => {
     if (!token) return;

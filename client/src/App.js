@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import "./App.css";
 import Chat from "./Chat";
 import CategoryCatalog from "./components/CategoryCatalog";
@@ -51,7 +51,7 @@ const [checkoutAddress, setCheckoutAddress] = useState("");
 const [checkoutNotes, setCheckoutNotes] = useState("");
 const handleLogin = async () => {
   try {
-    const response = await fetch("http://localhost:5000/api/login", {
+    const response = await fetch("https://cadue-store.onrender.com/api/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -91,7 +91,7 @@ const handleLogin = async () => {
 
 const handleRegister = async () => {
   try {
-    const response = await fetch("http://localhost:5000/api/register", {
+    const response = await fetch("https://cadue-store.onrender.com/api/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -124,7 +124,7 @@ const loadOrders = async () => {
 
   try {
    const response = await fetch(
-  `http://localhost:5000/api/orders/${currentUser.id}`,
+  `https://cadue-store.onrender.com/api/orders/${currentUser.id}`,
   {
     headers: {
       Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -154,7 +154,7 @@ const handleCheckout = async () => {
   if (cartItems.length === 0) return;
 
   try {
-    const response = await fetch("http://localhost:5000/api/orders", {
+    const response = await fetch("https://cadue-store.onrender.com/api/orders", {
       method: "POST",
 
 headers: {
@@ -1977,13 +1977,13 @@ function ReviewsSection() {
   );
 
   const token = localStorage.getItem("token");
-  const API = "http://localhost:5000/api";
+  const API = "https://cadue-store.onrender.com/api";
 
   const isAdmin = currentUser?.role === "admin";
 
   // LOAD REVIEWS
   useEffect(() => {
-    fetch("http://localhost:5000/api/reviews")
+    fetch("https://cadue-store.onrender.com/api/reviews")
       .then((res) => {
         if (!res.ok) {
           throw new Error("Failed to load reviews");
