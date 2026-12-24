@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Chat from "./Chat";
 import CategoryCatalog from "./components/CategoryCatalog";
@@ -1962,75 +1962,6 @@ function ProductCard({
 
 }
 
-
-
-/* ======================================================
-   SERVICES
-====================================================== */
-
-function ServicesSection() {
-
-  return (
-
-    <section className="services">
-
-      <h2>
-        Our Services
-      </h2>
-
-
-      <div className="service-list">
-
-
-        <div className="service-card">
-
-          <h3>
-            Online Orders
-          </h3>
-
-          <p>
-            Customers can order flowers
-            and gifts online easily.
-          </p>
-
-        </div>
-
-
-        <div className="service-card">
-
-          <h3>
-            Gift Delivery
-          </h3>
-
-          <p>
-            Orders can be delivered
-            to different areas.
-          </p>
-
-        </div>
-
-
-        <div className="service-card">
-
-          <h3>
-            Secure Login
-          </h3>
-
-          <p>
-            Users can create accounts
-            and access private pages securely.
-          </p>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-  );
-
-}
 
 
 /* ======================================================
