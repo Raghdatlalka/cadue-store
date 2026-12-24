@@ -590,7 +590,131 @@ app.delete(
     }
   }
 );
+// ==================================================
+// CHAT - GET USERS
+// ==================================================
 
+app.get(
+  "/api/chat/users",
+  passport.authenticate("jwt", { session: false }),
+  async (req, res) => {
+    try {
+      const users = await User.find({
+        _id: { $ne: req.user._id },
+      })
+        .select("_id name")
+        .sort({ name: 1 });
+
+      res.json({ users });
+
+    } catch (error) {
+      console.error("Chat users error:", error);
+
+      res.status(500).json({
+        message: "Failed to load users",
+      });
+    }
+  }
+);
+
+
+// ==================================================
+// CHAT - GET MESSAGES
+// ==================================================
+
+app.get(
+  "/api/chat/:userId",
+  passport.authenticate("jwt", { session: false }),
+  async (req, res) => {
+    try {
+      const currentUser = req.user._id;
+      const otherUser = req.params.userId;
+
+      if (!mongoose.isValidObjectId(otherUser)) {
+        return res.status(400).json({
+          message: "Invalid user ID",
+        });
+      }
+
+      const messages = await Message.find({
+        $or: [
+          {
+            sender: currentUser,
+            receiver: otherUser,
+          },
+          {
+            sender: otherUser,
+            receiver: currentUser,
+          },
+        ],
+      }).sort({ createdAt: 1 });
+
+      res.json({ messages });
+
+    } catch (error) {
+      console.error("Chat messages error:", error);
+
+      res.status(500).json({
+        message: "Failed to load messages",
+      });
+    }
+  }
+);
+
+
+// ==================================================
+// CHAT - SEND MESSAGE
+// ==================================================
+
+app.post(
+  "/api/chat",
+  passport.authenticate("jwt", { session: false }),
+  async (req, res) => {
+    try {
+      const { receiver, text } = req.body;
+
+      if (
+        !mongoose.isValidObjectId(receiver) ||
+        typeof text !== "string" ||
+        !text.trim() ||
+        text.trim().length > 1000
+      ) {
+        return res.status(400).json({
+          message: "Invalid message",
+        });
+      }
+
+      if (receiver === req.user._id.toString()) {
+        return res.status(400).json({
+          message: "Cannot message yourself",
+        });
+      }
+
+      const receiverUser = await User.findById(receiver);
+
+      if (!receiverUser) {
+        return res.status(404).json({
+          message: "User not found",
+        });
+      }
+
+      const message = await Message.create({
+        sender: req.user._id,
+        receiver,
+        text: text.trim(),
+      });
+
+      res.status(201).json({ message });
+
+    } catch (error) {
+      console.error("Send message error:", error);
+
+      res.status(500).json({
+        message: "Failed to send message",
+      });
+    }
+  }
+);
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {

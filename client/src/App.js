@@ -329,25 +329,23 @@ const getProductPrice = (product) => {
     ? Math.round(price - (price * discount) / 100)
     : price;
 };
-  /* ======================================================
-     CART TOTAL
-  ====================================================== */
+ /* ======================================================
+   CART TOTAL
+====================================================== */
 
-  const cartTotal = cartItems.reduce(
-    (total, item) =>
-      total +
-      getProductPrice(item) *
-        item.quantity,
-    0
-  );
+const cartTotal = cartItems.reduce(
+  (total, item) =>
+    total +
+    getProductPrice(item) *
+      item.quantity,
+  0
+);
 
+return (
 
-  return (
-
-    <div>
-
-
-      {/* ==================================================
+  <div className="app-layout">
+    
+     {/* ==================================================
           TOP BAR
       ================================================== */}
 
@@ -617,63 +615,78 @@ const getProductPrice = (product) => {
 
           {/* WHY CHOOSE US */}
 
-          <section className="why">
+<section className="why">
 
-            <h2>
-              Why Choose CADEAU?
-            </h2>
+  <span className="why-label">
+    THE CADEAU EXPERIENCE
+  </span>
 
+  <h2>It's All in the Details</h2>
 
-            <div className="why-list">
+  <p className="why-subtitle">
+    Thoughtfully chosen. Beautifully presented.
+  </p>
 
+  <div className="why-list">
 
-              <div className="why-card">
+    <div className="why-card">
 
-                <h3>
-                  Elegant Designs
-                </h3>
+      <svg className="why-icon" viewBox="0 0 48 48">
+        <path d="M24 39V22
+                 M24 34Q8 34 10 23Q23 23 24 34
+                 M24 30Q40 30 38 19Q26 19 24 30"/>
+        <path d="M24 12C15 0 9 14 19 19
+                 C9 27 24 30 24 21
+                 C30 30 40 20 30 17
+                 C40 6 25 2 24 12Z"/>
+        <circle cx="24" cy="17" r="3"/>
+      </svg>
 
-                <p>
-                  Unique flowers and gift
-                  arrangements for every occasion.
-                </p>
+      <h3>Elegant Designs</h3>
 
-              </div>
+      <p>Made for every special moment.</p>
 
+    </div>
 
-              <div className="why-card">
+    <div className="why-card">
 
-                <h3>
-                  Fast Delivery
-                </h3>
+      <svg className="why-icon" viewBox="0 0 48 48">
+        <path d="M4 11H29V33H4Z
+                 M29 18H37L44 26V33H29
+                 M31 19V26H43
+                 M1 17H12
+                 M1 23H9"/>
+        <circle cx="12" cy="34" r="4"/>
+        <circle cx="36" cy="34" r="4"/>
+      </svg>
 
-                <p>
-                  Quick and reliable delivery
-                  service for customers.
-                </p>
+      <h3>Fast Delivery</h3>
 
-              </div>
+      <p>Delivered with love and care.</p>
 
+    </div>
 
-              <div className="why-card">
+    <div className="why-card">
 
-                <h3>
-                  High Quality
-                </h3>
+      <svg className="why-icon" viewBox="0 0 48 48">
+        <path d="M7 20H41V40H7Z
+                 M4 13H44V20H4Z
+                 M24 13V40
+                 M24 13C8 13 9 0 18 5L24 13Z
+                 M24 13C40 13 39 0 30 5L24 13Z"/>
+      </svg>
 
-                <p>
-                  Fresh flowers, premium gifts,
-                  and beautiful packaging.
-                </p>
+      <h3>Premium Quality</h3>
 
-              </div>
+      <p>Exceptional in every detail.</p>
 
+    </div>
 
-            </div>
+  </div>
 
-          </section>
+  <div className="why-line"></div>
 
-
+</section>
 
           {/* CATEGORIES */}
 
@@ -683,42 +696,32 @@ const getProductPrice = (product) => {
 
 
 
-          {/* FEATURED PRODUCTS TITLE */}
+         {/* FEATURED PRODUCTS */}
 
-          <div className="section-title">
+<section className="featured-section">
 
-            <p>
-              OUR COLLECTION
-            </p>
+  <div className="section-title">
 
-            <h2>
-              Featured Products
-            </h2>
+    <p>OUR COLLECTION</p>
 
-            <span>
-              Carefully selected gifts and flower
-              arrangements made with love.
-            </span>
+    <h2>Featured Products</h2>
 
-          </div>
+    <span>
+      Carefully selected gifts and flower
+      arrangements made with love.
+    </span>
 
+  </div>
 
+  <ProductsSection
+    flower={flower}
+    gift={gift}
+    chocolate={chocolate}
+    addToCart={addToCart}
+    setSelectedProduct={setSelectedProduct}
+  />
 
-          {/* FEATURED PRODUCTS */}
-
-          <ProductsSection
-            flower={flower}
-            gift={gift}
-            chocolate={chocolate}
-            addToCart={addToCart}
-            setSelectedProduct={
-              setSelectedProduct
-            }
-          />
-
-
-          <ServicesSection />
-
+</section>
           <ReviewsSection />
 
         </>

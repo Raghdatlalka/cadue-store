@@ -212,25 +212,20 @@ body {
 /* ======================================================
    ABOUT
 ====================================================== */
-
 .about {
   display: flex;
-  justify-content: center;
   align-items: center;
-
-  gap: 70px;
-
-  padding: 100px 80px;
-
-  background: #fff;
-
+  justify-content: center;
+  gap: 60px;
+  padding: 70px 8%;
+  background: #fffaf7;
   flex-wrap: wrap;
 }
 
 .about-image {
-  flex: 1;
-
-  min-width: 350px;
+  flex: 0 1 440px;
+  min-width: 0;
+  text-align: center;
 }
 
 .about-image img {
@@ -246,13 +241,11 @@ body {
 
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
 }
-
 .about-text {
-  flex: 1;
-
-  padding: 40px;
-
-  margin-top: -40px;
+  flex: 0 1 480px;
+  min-width: 0;
+  padding: 20px;
+  margin-top: 0;
 }
 
 .about-text h2 {
@@ -303,184 +296,261 @@ body {
 ====================================================== */
 
 .why {
-  padding: 90px 70px;
-
-  background: #fafafa;
-
+  padding: 65px 25px;
+  background: #faf7f2;
   text-align: center;
 }
 
-.why h2 {
-  font-size: 42px;
+.why-label {
+  display: block;
+  color: #b28c76;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+}
 
-  margin-bottom: 50px;
+.why h2 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: 400;
+  color: #493b32;
+  margin: 0 0 15px;
+}
+
+.why-subtitle {
+  font-size: 14px;
+  color: #8a7c73;
+  margin-bottom: 45px;
+  letter-spacing: 0.5px;
 }
 
 .why-list {
   display: flex;
-
   justify-content: center;
-
-  gap: 30px;
-
+  align-items: stretch;
+  max-width: 1050px;
+  margin: auto;
+  gap: 0;
   flex-wrap: wrap;
 }
 
 .why-card {
-  width: 300px;
-
-  background: white;
-
-  padding: 35px 25px;
-
-  border-radius: 20px;
-
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-
-  transition: 0.3s;
+  flex: 1;
+  min-width: 240px;
+  padding: 15px 30px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.why-card:hover {
-  transform: translateY(-8px);
+.why-card:not(:last-child) {
+  border-right: 1px solid #e6dcd1;
+}
+
+.why-icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 20px;
+  background: transparent;
+  border-radius: 0;
+  fill: none;
+  stroke: #ae8c71;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease;
+}
+
+.why-card:hover .why-icon {
+  transform: translateY(-5px);
 }
 
 .why-card h3 {
-  font-size: 24px;
-
-  margin-bottom: 15px;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  color: #493b32;
+  margin-bottom: 12px;
 }
 
 .why-card p {
-  color: #666;
-
-  line-height: 1.7;
-
+  color: #8a7c73;
   font-size: 13px;
+  line-height: 1.8;
 }
 
+.why-line {
+  width: 65px;
+  height: 1px;
+  background: #c8ab90;
+  margin: 40px auto 0;
+}
 
+@media (max-width: 768px) {
+
+  .why {
+    padding: 45px 20px;
+  }
+
+  .why h2 {
+    font-size: 32px;
+  }
+
+  .why-list {
+    flex-direction: column;
+  }
+
+  .why-card {
+    min-width: 0;
+    padding: 25px 10px;
+  }
+
+  .why-card:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid #e6dcd1;
+  }
+
+}
 /* ======================================================
    SECTION TITLES
 ====================================================== */
 
 .section-title {
   text-align: center;
-
-  margin-bottom: 50px;
+  margin-bottom: 40px;
 }
 
 .section-title p {
-  color: #d9aeb7;
-
-  font-size: 15px;
-
-  font-weight: 600;
-
-  letter-spacing: 2px;
-
+  font-family: Arial, sans-serif;
+  color: #ae8c71;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 4px;
   text-transform: uppercase;
-
-  margin-bottom: 10px;
+  margin-bottom: 16px;
 }
 
 .section-title h2 {
-  font-size: 30px;
-
-  color: #222;
-
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: 400;
+  color: #493b32;
+  line-height: 1.2;
   margin-bottom: 15px;
 }
 
 .section-title span {
   display: block;
-
   max-width: 650px;
-
   margin: 0 auto;
-
-  color: #777;
-
-  font-size: 12px;
-
-  line-height: 1.7;
+  font-family: Arial, sans-serif;
+  color: #80736b;
+  font-size: 14px;
+  line-height: 1.8;
 }
 
+@media (max-width: 768px) {
+  .section-title h2 {
+    font-size: 32px;
+  }
 
+  .section-title p {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .section-title span {
+    font-size: 13px;
+  }
+}
 /* ======================================================
    CATEGORIES
 ====================================================== */
-
 .categories {
-  padding: 55px 60px 70px;
-
+  padding: 65px 30px 80px;
   text-align: center;
-
-  background: #fcf7f8;
+  background: #ffffff;
+  border-top: 1px solid #eee5dc;
 }
 
 .category-list {
   display: flex;
-
   flex-wrap: wrap;
-
   justify-content: center;
-
-  gap: 20px;
-
-  max-width: 900px;
-
-  margin: 0 auto;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 40px auto 0;
 }
 
 .category-card {
-  width: 240px;
-
-  background: white;
-
-  border-radius: 25px;
-
-  padding: 14px;
-
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-
-  transition: 0.3s;
+  width: 300px;
+  max-width: 100%;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 0.4s ease;
 }
 
 .category-card:hover {
-  transform: translateY(-7px);
+  transform: translateY(-5px);
 }
 
 .category-card img {
+  display: block;
   width: 100%;
-
-  height: 160px;
-
+  height: 330px;
   object-fit: cover;
+  border-radius: 3px;
+  margin-bottom: 20px;
+  transition: filter 0.4s ease;
+}
 
-  border-radius: 20px;
-
-  margin-bottom: 14px;
+.category-card:hover img {
+  filter: brightness(0.94);
 }
 
 .category-card h3 {
-  font-size: 24px;
-
-  margin: 12px 0 8px;
-
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: #493b32;
+  margin: 15px 0 10px;
   text-align: center;
 }
 
 .category-card p {
-  font-size: 15px;
-
-  color: #777;
-
-  margin-bottom: 10px;
-
+  font-size: 14px;
+  color: #80736b;
+  line-height: 1.7;
+  margin-bottom: 15px;
   text-align: center;
 }
 
+@media (max-width: 768px) {
 
+  .categories {
+    padding: 45px 20px;
+  }
+
+  .category-list {
+    gap: 30px;
+  }
+
+  .category-card {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .category-card img {
+    height: 300px;
+  }
+
+}
 /* ======================================================
    PRODUCTS
 ====================================================== */
@@ -508,15 +578,17 @@ body {
 .product-card {
   width: 280px;
 
-  background: white;
+  background: #ffffff;
 
-  border-radius: 26px;
+  border-radius: 8px;
 
   overflow: hidden;
 
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e8ddd7;
 
-  transition: 0.3s;
+  box-shadow: none;
+
+  transition: all 0.3s ease;
 }
 
 .product-card:hover {
@@ -534,75 +606,65 @@ body {
 }
 
 .product-card h3 {
-  font-size: 26px;
+  font-family: Georgia, "Times New Roman", serif;
 
-  margin: 22px 18px 10px;
+  font-size: 25px;
 
-  color: #111;
+  font-weight: 400;
+
+  color: #493b32;
+
+  margin: 20px 0 10px;
+
+  text-align: center;
 }
 
 .product-card p {
-  font-size: 15px;
-
-  color: #666;
-
+  font-size: 14px;
+  color: #80766e;
   margin: 0 20px 14px;
-
   line-height: 1.6;
 }
 
 .product-card span {
   display: block;
-
-  font-size: 25px;
-
-  font-weight: bold;
-
-  color: #111;
-
-  margin-bottom: 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  font-weight: 400;
+  color: #493b32;
+  margin-bottom: 20px;
 }
 
 .product-card button {
   display: block;
-
-  width: 75%;
-
+  width: 80%;
   margin: 0 auto 10px;
-
   padding: 12px 0;
-
-  border: none;
-
-  border-radius: 30px;
-
-  background: #d9aeb7;
-
-  color: white;
-
-  font-size: 15px;
-
+  border: 1px solid #ad8c75;
+  border-radius: 5px;
+  background: transparent;
+  color: #80634f;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
-
-  transition: 0.3s;
+  transition: all 0.3s ease;
 }
 
 .product-card button:hover {
-  background: #c98f9f;
-
-  transform: scale(1.03);
+  background: #f5eee8;
 }
 
 .product-card button:last-child {
   margin-bottom: 24px;
-
-  background: black;
+  background: #80634f;
+  border-color: #80634f;
+  color: white;
 }
 
 .product-card button:last-child:hover {
-  background: #d9aeb7;
+  background: #654d3d;
+  border-color: #654d3d;
 }
-
 
 /* ======================================================
    SERVICES
@@ -645,51 +707,6 @@ body {
 
   line-height: 1.6;
 }
-
-
-/* ======================================================
-   REVIEWS
-====================================================== */
-
-.reviews {
-  padding: 80px 60px;
-
-  text-align: center;
-
-  background-color: #fafafa;
-}
-
-.review-list {
-  display: flex;
-
-  justify-content: center;
-
-  gap: 30px;
-
-  flex-wrap: wrap;
-}
-
-.review-card {
-  width: 300px;
-
-  background-color: #fff3f4;
-
-  padding: 28px;
-
-  border-radius: 18px;
-
-  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
-}
-
-.review-card h3 {
-  font-size: 22px;
-}
-
-.review-card p {
-  color: #555;
-}
-
-
 /* ======================================================
    LOGIN / REGISTER
 ====================================================== */
@@ -1133,7 +1150,7 @@ body {
 /* CART LAYOUT */
 .cart-content {
   max-width: 3350px;
-  margin: 1 auto;
+margin: 0 auto;
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 70px;
@@ -1457,51 +1474,34 @@ body {
 ====================================================== */
 
 .footer {
-  background-color: #e9c9cf;
-
+  background-color: #f0eae2;
   text-align: center;
-
-  padding: 45px;
-
-  margin-top: 70px;
+  padding: 35px 20px;
+  margin-top: 0;
+  border-top: 1px solid #e0d6ca;
 }
 
 .footer h3 {
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 30px;
-
-  margin-bottom: 10px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  color: #4d4035;
+  margin: 0 0 15px;
 }
 
 .footer p {
-  color: #444;
+  font-size: 14px;
+  color: #807365;
+  line-height: 1.8;
+  margin: 5px 0;
 }
 
-
-/* ======================================================
-   TABLET
-====================================================== */
-
-@media (max-width: 900px) {
-
-  .navbar {
-    padding: 0 30px;
-  }
-
-  .links {
-    gap: 15px;
-  }
-
-  .cart-content {
-    grid-template-columns: 1fr;
-  }
-
-  .cart-summary {
-    position: static;
-  }
-
+.footer p:last-child {
+  font-size: 12px;
+  color: #96897c;
+  margin-top: 15px;
 }
-
-
 /* ======================================================
    MOBILE
 ====================================================== */
@@ -1861,10 +1861,6 @@ body {
   }
 
 }
-/* ================================
-   MY ORDERS BUTTON
-================================ */
-
 /* =================================
    MY ORDERS BUTTON
 ================================= */
@@ -2119,23 +2115,6 @@ body {
   margin-top: 8px;
   font-size: 17px;
   color: #a77780;
-}
-
-.orders-back-btn {
-  padding: 13px 25px;
-  border: 1px solid #d9a5ae;
-  border-radius: 30px;
-  background: white;
-  color: #a96f79;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.orders-back-btn:hover {
-  background: #d9a5ae;
-  color: white;
 }
 
 /* Orders list */
@@ -2464,8 +2443,8 @@ body {
 ============================== */
 
 .reviews {
-  padding: 70px 20px;
-  background: #fff8fa;
+  padding: 60px 20px 45px;
+  background: #fdfbf8;
 }
 
 .reviews-chat {
@@ -2662,200 +2641,7 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
     padding: 12px 18px;
   }
 }
-/* ==============================
-   LUXURY BLUE CHECKOUT
-============================== */
 
-.checkout-page {
-  min-height: 650px;
-  padding: 75px 20px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-
-  background: linear-gradient(135deg, #f7fbff 0%, #eaf4ff 50%, #f9fcff 100%);
-}
-
-.checkout-card {
-  width: 100%;
-  max-width: 780px;
-  padding: 48px 52px;
-
-  background: rgba(255, 255, 255, 0.97);
-  border: 1px solid #dbeaff;
-  border-radius: 30px;
-
-  box-shadow:
-    0 25px 60px rgba(44, 93, 145, 0.13),
-    0 5px 15px rgba(44, 93, 145, 0.06);
-
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-/* Checkout title */
-
-.checkout-card h2 {
-  grid-column: 1 / -1;
-
-  margin: 0 0 22px;
-  text-align: center;
-
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 43px;
-  font-weight: 500;
-  letter-spacing: 1px;
-
-  color: #183b61;
-}
-
-/* small line under title */
-
-.checkout-card h2::after {
-  content: "";
-  display: block;
-
-  width: 55px;
-  height: 3px;
-
-  margin: 13px auto 0;
-
-  background: #79aee3;
-  border-radius: 20px;
-}
-
-/* Inputs */
-
-.checkout-card input,
-.checkout-card textarea {
-  width: 100%;
-  box-sizing: border-box;
-
-  padding: 17px 18px;
-
-  font-size: 15px;
-  color: #20364d;
-
-  background: #f9fcff;
-
-  border: 1px solid #cddff1;
-  border-radius: 14px;
-
-  outline: none;
-  transition: all 0.25s ease;
-}
-
-.checkout-card input::placeholder,
-.checkout-card textarea::placeholder {
-  color: #8ba0b5;
-}
-
-.checkout-card input:focus,
-.checkout-card textarea:focus {
-  background: white;
-  border-color: #659ed7;
-
-  box-shadow: 0 0 0 4px rgba(101, 158, 215, 0.12);
-}
-
-/* Notes */
-
-.checkout-card textarea {
-  grid-column: 1 / -1;
-
-  min-height: 115px;
-  resize: vertical;
-}
-
-/* Total */
-
-.checkout-total {
-  grid-column: 1 / -1;
-
-  margin-top: 8px;
-  padding: 20px 25px;
-
-  text-align: center;
-
-  background: linear-gradient(135deg, #edf6ff, #e0efff);
-
-  border: 1px solid #cfe3f8;
-  border-radius: 17px;
-
-  color: #244f7b;
-
-  font-size: 22px;
-  font-weight: 700;
-}
-
-/* Place Order */
-
-.checkout-card button {
-  grid-column: 1 / -1;
-
-  padding: 17px 25px;
-  margin-top: 4px;
-
-  border: none;
-  border-radius: 14px;
-
-  background: linear-gradient(135deg, #244f7b, #3978b8);
-
-  color: white;
-
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-
-  cursor: pointer;
-
-  box-shadow: 0 10px 25px rgba(36, 79, 123, 0.22);
-
-  transition: all 0.25s ease;
-}
-
-.checkout-card button:hover {
-  transform: translateY(-2px);
-
-  background: linear-gradient(135deg, #183d64, #2e6da9);
-
-  box-shadow: 0 14px 30px rgba(36, 79, 123, 0.3);
-}
-
-.checkout-card button:active {
-  transform: translateY(0);
-}
-
-
-/* ==============================
-   MOBILE
-============================== */
-
-@media (max-width: 700px) {
-
-  .checkout-page {
-    padding: 40px 15px;
-  }
-
-  .checkout-card {
-    grid-template-columns: 1fr;
-
-    padding: 35px 22px;
-    border-radius: 22px;
-  }
-
-  .checkout-card h2,
-  .checkout-card textarea,
-  .checkout-total,
-  .checkout-card button {
-    grid-column: 1;
-  }
-
-  .checkout-card h2 {
-    font-size: 35px;
-  }
-}
 /* ==================================================
    CHECKOUT PAGE - CADEAU
 ================================================== */
@@ -3365,15 +3151,6 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
 
   box-shadow: 0 6px 18px rgba(70, 100, 115, 0.07);
 }
-
-.cart-item img {
-  width: 130px;
-  height: 130px;
-  object-fit: cover;
-  border-radius: 12px;
-  flex-shrink: 0;
-}
-
 .cart-item-info {
   flex: 1;
   min-width: 0;
@@ -3652,64 +3429,6 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
   }
 }
 
-/* CADEAU - 3 PRODUCTS PER ROW ON MOBILE */
-
-@media (max-width: 768px) {
-  .products {
-    padding: 35px 8px 55px;
-  }
-
-  .product-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    width: 100%;
-    margin: 20px auto 0;
-  }
-
-  .product-card {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    border-radius: 12px;
-  }
-
-  .product-card img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    display: block;
-  }
-
-  .product-card h3 {
-    font-size: 11px;
-    margin: 8px 4px 5px;
-    overflow-wrap: anywhere;
-  }
-
-  .product-card p {
-    font-size: 10px;
-    margin: 4px;
-    line-height: 1.3;
-  }
-
-  .product-card span {
-    font-size: 12px;
-    margin: 6px 0;
-  }
-
-  .product-card button {
-    width: 92%;
-    font-size: 10px;
-    padding: 7px 2px;
-    margin-bottom: 6px;
-  }
-
-  .product-card button:last-child {
-    margin-bottom: 10px;
-  }
-}
 
 /* CADEAU - MOBILE PRODUCTS: 3 PER ROW */
 
@@ -3825,7 +3544,7 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
 .review-form {
   width: 90%;
   max-width: 650px;
-  margin: 30px auto;
+  margin: 25px auto;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -3835,44 +3554,45 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
   width: 100%;
   min-height: 110px;
   padding: 18px;
-  border: 1px solid #e9c9cf;
-  border-radius: 15px;
+  border: 1px solid #d8cbbf;
+  border-radius: 5px;
   background: #ffffff;
   font-family: inherit;
   font-size: 15px;
-  color: #333;
+  color: #45392f;
   resize: vertical;
   outline: none;
   box-sizing: border-box;
+  transition: 0.3s;
 }
 
 .review-form textarea:focus {
-  border-color: #c58e9c;
+  border-color: #80644f;
 }
 
 .review-form button {
   align-self: flex-end;
   padding: 12px 28px;
-  background: #e9c9cf;
-  color: #333;
+  background: #80644f;
+  color: #ffffff;
   border: none;
-  border-radius: 25px;
+  border-radius: 5px;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: 0.3s;
 }
 
 .review-form button:hover {
-  background: #dcb2bc;
+  background: #69513f;
 }
 
 .review-notice {
   text-align: center;
-  color: #8c6570;
+  color: #8b7b6d;
   font-size: 14px;
-  margin: 20px auto;
+  margin: 15px auto;
 }
 
 .review-actions {
@@ -3884,11 +3604,11 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
 }
 
 .review-actions button {
-  border: 1px solid #e9c9cf;
-  background: #fff5f7;
-  color: #a56879;
+  border: 1px solid #d8cbbf;
+  background: #ffffff;
+  color: #80644f;
   padding: 6px 14px;
-  border-radius: 20px;
+  border-radius: 5px;
   font-family: inherit;
   font-size: 13px;
   cursor: pointer;
@@ -3896,22 +3616,22 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
 }
 
 .review-actions button:hover {
-  background: #e9c9cf;
-  color: #333;
+  background: #80644f;
+  color: #ffffff;
 }
 
 .admin-reply {
   margin-top: 15px;
   padding: 14px;
-  background: #fcf3f5;
-  border-left: 3px solid #dcb2bc;
-  border-radius: 10px;
+  background: #f5efe8;
+  border-left: 3px solid #80644f;
+  border-radius: 5px;
   text-align: left;
   overflow-wrap: anywhere;
 }
 
 .admin-reply strong {
-  color: #a56879;
+  color: #80644f;
   font-size: 13px;
 }
 
@@ -3927,20 +3647,58 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
 /* ======================================================
    CUSTOMER REVIEWS SECTION
 ====================================================== */
+
+/* ======================================================
+   END OF CHAT BETWEEN USERS
+====================================================== */
+/* ======================================================
+   FEATURED PRODUCTS SECTION
+====================================================== */
+
+.featured-section {
+  background: #f8eff1;
+  padding: 65px 25px;
+  border-top: 1px solid #eadde0;
+}
+
+.featured-section .section-title {
+  margin: 0 auto 35px;
+}
+
+.featured-section .products {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+/* ======================================================
+   APP LAYOUT & FOOTER POSITION
+====================================================== */
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-layout > .footer {
+  margin-top: auto;
+}
 /* ======================================================
    CHAT BETWEEN USERS
 ====================================================== */
 
 .chat-page {
-  padding: 45px 20px;
-  background: #faf6f4;
+  padding: 50px 20px;
+  background: #faf7f2;
 }
 
 .chat-page h2 {
   text-align: center;
-  font: 32px Georgia, serif;
-  color: #624951;
-  margin-bottom: 25px;
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: 400;
+  color: #493b32;
+  margin-bottom: 30px;
 }
 
 .chat-layout {
@@ -3948,18 +3706,19 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
   grid-template-columns: 240px minmax(0, 1fr);
   max-width: 1000px;
   margin: auto;
-  background: white;
-  border: 1px solid #eadce0;
-  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #ded3c6;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 8px 30px #76545d15;
+  box-shadow: none;
 }
 
 .chat-users {
-  background: #faf0f3;
+  background: #f0eae2;
   padding: 18px;
   max-height: 520px;
   overflow-y: auto;
+  border-right: 1px solid #ded3c6;
 }
 
 .chat-users button {
@@ -3969,20 +3728,22 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
   width: 100%;
   padding: 12px;
   border: none;
-  border-radius: 10px;
+  border-radius: 5px;
   background: transparent;
+  color: #493b32;
   cursor: pointer;
   text-align: left;
+  transition: 0.3s;
 }
 
 .chat-users button:hover,
 .chat-users button.active {
-  background: #e9c9cf;
+  background: #e1d5c8;
 }
 
 .chat-avatar {
-  background: #c89da8;
-  color: white;
+  background: #ae8c71;
+  color: #ffffff;
   width: 35px;
   height: 35px;
   flex-shrink: 0;
@@ -3998,10 +3759,11 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
 }
 
 .chat-header {
-  background: #e9c9cf;
+  background: #e9e0d5;
   padding: 20px;
   margin: 0;
-  color: #624951;
+  color: #493b32;
+  border-bottom: 1px solid #ded3c6;
 }
 
 .chat-messages {
@@ -4011,35 +3773,36 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background-color: #fcf4f6;
-  background-image: url("https://www.transparenttextures.com/patterns/food.png");
-  background-repeat: repeat;
+  background: #fcfaf7;
 }
 
 .chat-messages .sent,
 .chat-messages .received {
   padding: 12px 18px;
-  border-radius: 15px;
+  border-radius: 10px;
   max-width: 75%;
   overflow-wrap: anywhere;
-  box-shadow: 0 2px 5px #00000008;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #493b32;
 }
 
 .chat-messages .sent {
   align-self: flex-end;
-  background: #e9c9cf;
+  background: #e9dfd3;
 }
 
 .chat-messages .received {
   align-self: flex-start;
-  background: white;
+  background: #ffffff;
+  border: 1px solid #e8e0d7;
 }
 
 .chat-messages small {
   display: block;
   text-align: right;
-  font-size: 10px;
-  color: #87656e;
+  font-size: 11px;
+  color: #8b7b6d;
   margin-top: 6px;
 }
 
@@ -4047,46 +3810,67 @@ url("https://www.latfusa.com/media/uploads/2018/05/22/c.jpg");
   display: flex;
   gap: 10px;
   padding: 15px;
+  background: #ffffff;
+  border-top: 1px solid #e8e0d7;
 }
 
 .chat-form input {
   flex: 1;
   min-width: 0;
   padding: 12px;
-  border: 1px solid #eadce0;
-  border-radius: 25px;
+  border: 1px solid #d8cbbf;
+  border-radius: 5px;
+  color: #493b32;
   outline: none;
 }
 
+.chat-form input:focus {
+  border-color: #80634f;
+}
+
 .chat-form button {
-  background: #b98796;
-  color: white;
+  background: #80634f;
+  color: #ffffff;
   border: none;
-  border-radius: 25px;
+  border-radius: 5px;
   padding: 12px 25px;
   cursor: pointer;
+  transition: 0.3s;
 }
 
 .chat-form button:hover {
-  background: #a57282;
+  background: #654d3d;
 }
 
 .chat-empty {
   margin: auto;
   padding: 30px;
-  color: #87656e;
+  color: #8b7b6d;
+  text-align: center;
 }
 
 @media (max-width: 600px) {
+
+  .chat-page {
+    padding: 30px 15px;
+  }
+
+  .chat-page h2 {
+    font-size: 32px;
+  }
+
   .chat-layout {
     grid-template-columns: 1fr;
   }
 
   .chat-users {
     max-height: 180px;
+    border-right: none;
+    border-bottom: 1px solid #ded3c6;
   }
-}
 
-/* ======================================================
-   END OF CHAT BETWEEN USERS
-====================================================== */
+  .chat-form button {
+    padding: 12px 16px;
+  }
+
+}
