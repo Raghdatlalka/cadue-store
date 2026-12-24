@@ -8,6 +8,10 @@ const User = require("./models/User");
 const Order = require("./models/Order");
 const Review = require("./models/Review");
 const Message = require("./models/Message");
+const {
+  encryptMessage,
+  decryptMessage,
+} = require("./chatEncryption");
 const { getProductById, getProductPrice } = require("./products");
 const jwt = require("jsonwebtoken");
 const passport = require("passport");
@@ -648,8 +652,12 @@ app.get(
         ],
       }).sort({ createdAt: 1 });
 
-      res.json({ messages });
-
+      const decryptedMessages = messages.map((message) => ({
+        ...message.toObject(),
+        text: decryptMessage(message.text),
+      }));
+      
+      res.json({ messages: decryptedMessages });
     } catch (error) {
       console.error("Chat messages error:", error);
 
@@ -696,15 +704,26 @@ app.post(
           message: "User not found",
         });
       }
+      if (typeof text !== "string" ||
+      !text.trim() ||
+      text.trim().length > 1000) {
+    return res.status(400).json({
+      message: "Invalid message text",
+    });
+  }
+  
+  const message = await Message.create({
+    sender: req.user._id,
+    receiver,
+    text: encryptMessage(text.trim()),
+  });
 
-      const message = await Message.create({
-        sender: req.user._id,
-        receiver,
-        text: text.trim(),
-      });
-
-      res.status(201).json({ message });
-
+  res.status(201).json({
+    message: {
+      ...message.toObject(),
+      text: decryptMessage(message.text),
+    },
+  });
     } catch (error) {
       console.error("Send message error:", error);
 
