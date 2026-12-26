@@ -49,6 +49,51 @@ const [ordersLoading, setOrdersLoading] = useState(false);
 const [checkoutCity, setCheckoutCity] = useState("");
 const [checkoutAddress, setCheckoutAddress] = useState("");
 const [checkoutNotes, setCheckoutNotes] = useState("");
+
+const logout = () => {
+  localStorage.removeItem("user");
+  localStorage.removeItem("token");
+
+  setCurrentUser(null);
+  setCartItems([]);
+  setOrders([]);
+  setCheckoutCity("");
+  setCheckoutAddress("");
+  setCheckoutNotes("");
+  setMobileMenuOpen(false);
+  setPage("login");
+};
+
+useEffect(() => {
+  if (!currentUser) return;
+
+  const checkToken = () => {
+    const token = localStorage.getItem("token");
+
+    try {
+      if (!token) {
+        logout();
+        return;
+      }
+
+      const payload = JSON.parse(
+        atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
+      );
+
+      if (!payload.exp || payload.exp * 1000 <= Date.now()) {
+        logout();
+      }
+    } catch (error) {
+      logout();
+    }
+  };
+
+  checkToken();
+
+  const interval = setInterval(checkToken, 1000);
+
+  return () => clearInterval(interval);
+}, [currentUser]);
 const handleLogin = async () => {
   try {
     const response = await fetch("https://cadue-store.onrender.com/api/login", {
