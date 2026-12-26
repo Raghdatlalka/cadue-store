@@ -1,4 +1,5 @@
 const express = require("express");
+const validator = require("validator");
 const cors = require("cors");
 const { rateLimit } = require("express-rate-limit");
 const dotenv = require("dotenv");
@@ -111,9 +112,7 @@ app.post("/api/register", async (req, res) => {
   try {
     const { name, email, phone, password } = req.body;
 // Validate email
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-if (typeof email !== "string" || !emailRegex.test(email)) {
+if (typeof email !== "string" || !validator.isEmail(email)) {
   return res.status(400).json({
     message: "Invalid email address",
   });
