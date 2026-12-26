@@ -1,5 +1,14 @@
-import { useState, useEffect } from "react";
-import "./App.css";
+import { useState, useEffect, useCallback } from "react";
+import { useSelector, useDispatch } from "react-redux";
+
+import {
+  addItem,
+  increaseItem,
+  decreaseItem,
+  removeItem,
+  clearCart,
+} from "./redux/cartSlice";
+import "./App.scss";
 import Chat from "./Chat";
 import CategoryCatalog from "./components/CategoryCatalog";
 import AdminDashboard from "./components/AdminDashboard";
@@ -26,8 +35,8 @@ import babyCategory from "./images/baby-category.jpg";
 
 function App() {
 
-  const [cartItems, setCartItems] = useState([]);
-
+  const cartItems = useSelector((state) => state.cart.items);
+  const dispatch = useDispatch();
   const [page, setPage] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
  
@@ -50,20 +59,19 @@ const [checkoutCity, setCheckoutCity] = useState("");
 const [checkoutAddress, setCheckoutAddress] = useState("");
 const [checkoutNotes, setCheckoutNotes] = useState("");
 
-const logout = () => {
+const logout = useCallback(() => {
   localStorage.removeItem("user");
   localStorage.removeItem("token");
 
   setCurrentUser(null);
-  setCartItems([]);
+  dispatch(clearCart());
   setOrders([]);
   setCheckoutCity("");
   setCheckoutAddress("");
   setCheckoutNotes("");
   setMobileMenuOpen(false);
   setPage("login");
-};
-
+}, [dispatch]);
 useEffect(() => {
   if (!currentUser) return;
 
@@ -93,7 +101,7 @@ useEffect(() => {
   const interval = setInterval(checkToken, 1000);
 
   return () => clearInterval(interval);
-}, [currentUser]);
+}, [currentUser, logout]);
 const handleLogin = async () => {
   try {
     const response = await fetch("https://cadue-store.onrender.com/api/login", {
@@ -113,7 +121,7 @@ const handleLogin = async () => {
       setLoginMessage("Login successful");
 
       if (currentUser && currentUser.id !== data.user.id) {
-        setCartItems([]);
+        dispatch(clearCart());
       }
 
       setOrders([]);
@@ -231,7 +239,7 @@ headers: {
   });
 
   if (response.ok) {
-    setCartItems([]);
+    dispatch(clearCart());
     await loadOrders();
     setPage("orders");
   }
@@ -241,122 +249,43 @@ headers: {
 };
 
   /* ======================================================
-     ADD TO CART
-  ====================================================== */
+   ADD TO CART
+====================================================== */
 
-  const addToCart = (product) => {
+const addToCart = (product) => {
+  dispatch(addItem(product));
+};
 
-    const productId =
-      product.id ||
-      product.name ||
-      product.title;
+/* ======================================================
+   CART COUNT
+====================================================== */
 
+const cartCount = cartItems.reduce(
+  (total, item) => total + item.quantity,
+  0
+);
 
-    setCartItems((prevItems) => {
+ /* ======================================================
+   INCREASE QUANTITY
+====================================================== */
 
-      const existingItem = prevItems.find(
-        (item) => item.cartId === productId
-      );
+const increaseQuantity = (cartId) => {
+  dispatch(increaseItem(cartId));
+};
+ /* ======================================================
+   DECREASE QUANTITY
+====================================================== */
 
+const decreaseQuantity = (cartId) => {
+  dispatch(decreaseItem(cartId));
+};
+/* ======================================================
+   REMOVE FROM CART
+====================================================== */
 
-      if (existingItem) {
-
-        return prevItems.map((item) =>
-          item.cartId === productId
-            ? {
-                ...item,
-                quantity: item.quantity + 1
-              }
-            : item
-        );
-
-      }
-
-
-      return [
-        ...prevItems,
-        {
-          ...product,
-          cartId: productId,
-          quantity: 1
-        }
-      ];
-
-    });
-
-  };
-
-
-  /* ======================================================
-     CART COUNT
-  ====================================================== */
-
-  const cartCount = cartItems.reduce(
-    (total, item) =>
-      total + item.quantity,
-    0
-  );
-
-
-  /* ======================================================
-     INCREASE QUANTITY
-  ====================================================== */
-
-  const increaseQuantity = (cartId) => {
-
-    setCartItems((prevItems) =>
-      prevItems.map((item) =>
-        item.cartId === cartId
-          ? {
-              ...item,
-              quantity: item.quantity + 1
-            }
-          : item
-      )
-    );
-
-  };
-
-
-  /* ======================================================
-     DECREASE QUANTITY
-  ====================================================== */
-
-  const decreaseQuantity = (cartId) => {
-
-    setCartItems((prevItems) =>
-      prevItems
-        .map((item) =>
-          item.cartId === cartId
-            ? {
-                ...item,
-                quantity: item.quantity - 1
-              }
-            : item
-        )
-        .filter((item) =>
-          item.quantity > 0
-        )
-    );
-
-  };
-
-
-  /* ======================================================
-     REMOVE FROM CART
-  ====================================================== */
-
-  const removeFromCart = (cartId) => {
-
-    setCartItems((prevItems) =>
-      prevItems.filter(
-        (item) =>
-          item.cartId !== cartId
-      )
-    );
-
-  };
-
+const removeFromCart = (cartId) => {
+  dispatch(removeItem(cartId));
+};
 /* ======================================================
    GET PRODUCT PRICE
 ====================================================== */
@@ -521,7 +450,7 @@ return (
     localStorage.removeItem("token");
 
     setCurrentUser(null);
-    setCartItems([]);
+    dispatch(clearCart());
     setOrders([]);
 
     setCheckoutCity("");
@@ -1400,7 +1329,7 @@ onClick={() => {
   localStorage.removeItem("token");
 
   setCurrentUser(null);
-  setCartItems([]);
+  dispatch(clearCart());
   setOrders([]);
 
   setCheckoutCity("");

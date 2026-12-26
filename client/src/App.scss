@@ -1,52 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
-
-
+// SCSS Variables
+$background-color: #fdfdfd;
+$primary-color: #e9c9cf;
+$text-color: #444;
 /* ======================================================
    GENERAL
 ====================================================== */
-
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color: #fdfdfd;
+  background-color: $background-color;
 }
 
-
-/* ======================================================
-   TOP BAR
-====================================================== */
-
 .top-bar {
-  background-color: #e9c9cf;
-  color: #444;
+  background-color: $primary-color;
+  color: $text-color;
   height: 28px;
   padding: 0;
   overflow: hidden;
-
   display: flex;
   align-items: center;
 }
-
-.moving-text {
-  margin: 0;
-  white-space: nowrap;
-  animation: moveText 12s linear infinite;
-  font-size: 16px;
-}
-
-@keyframes moveText {
-
-  from {
-    transform: translateX(100%);
-  }
-
-  to {
-    transform: translateX(-100%);
-  }
-
-}
-
-
 /* ======================================================
    NAVBAR
 ====================================================== */
