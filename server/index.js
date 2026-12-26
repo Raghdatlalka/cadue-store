@@ -1,9 +1,9 @@
 const express = require("express");
 const cors = require("cors");
+const { rateLimit } = require("express-rate-limit");
 const dotenv = require("dotenv");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
-
 const User = require("./models/User");
 const Order = require("./models/Order");
 const Review = require("./models/Review");
@@ -19,11 +19,28 @@ const { Strategy: JwtStrategy, ExtractJwt } = require("passport-jwt");
 
 dotenv.config();
 
+
 const app = express();
 
+app.set("trust proxy", 1);
+
 app.use(cors());
+
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 300,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    message: "Too many requests. Please try again later.",
+  },
+});
+
+app.use("/api", apiLimiter);
+
 app.use(express.json());
 app.use(passport.initialize());
+
 
 passport.use(
   new JwtStrategy(
